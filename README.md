@@ -12,7 +12,7 @@ Nothing to install: the lessons run in any modern browser, on a computer or a ph
 
 - 1. [Mechanics fundamentals](https://rasmusmott.github.io/civil-engineering-learning-tools/topics/mechanics-fundamentals/index.html) — Vectors, forces, Newton’s laws, energy and momentum, told through a construction site. Units and dimensions run through every lesson. *(in progress)*
 - 2. [Statics](https://rasmusmott.github.io/civil-engineering-learning-tools/topics/statics/index.html) — Moments, supports, equilibrium, section forces, trusses and frames, told through a tower crane. *(in progress)*
-- 3. Strength of materials — Stress and strain, bending, shear, torsion, Mohr’s circle. *(planned)*
+- 3. [Strength of materials](https://rasmusmott.github.io/civil-engineering-learning-tools/topics/strength-of-materials/index.html) — Stress and strain, bending, yielding, shear, torsion and Mohr’s circle, told through a building site. *(in progress)*
 - 4. Beam deflections and indeterminate structures — Superposition, force method, virtual work. *(planned)*
 - 5. Stability — Euler columns, buckling lengths, imperfections. *(planned)*
 
@@ -31,7 +31,7 @@ Nothing to install: the lessons run in any modern browser, on a computer or a ph
 - 13. Matrix stiffness method — From truss to frame, by hand and by matrix. *(planned)*
 - 14. Finite element method — Bar, beam and plane elements, convergence, pitfalls. *(planned)*
 - 15. Fluid mechanics and CFD basics — Pressure, flow, drag, and what a CFD solver does. *(planned)*
-- 16. [Structural dynamics](https://rasmusmott.github.io/civil-engineering-learning-tools/topics/structural-dynamics/index.html) — Vibration, resonance, time stepping and modes, told through an offshore wind turbine. Waves, spectra, fatigue and soil follow after the topics they build on.
+- 16. [Structural dynamics](https://rasmusmott.github.io/civil-engineering-learning-tools/topics/structural-dynamics/index.html) — Vibration, resonance, time stepping, modes, wave loads, random seas and fatigue, told through an offshore wind turbine.
 
 **Computational design**
 
@@ -51,6 +51,10 @@ This repository holds the **published build** that GitHub Pages serves. You do n
 | `kit/` | Shared layout and helpers (minified) |
 
 The readable source code, the automated test suite (unit checks, benchmarks with known answers and an independent SciPy cross-check) and the design notes are kept in a private repository. They are available on request to employers and reviewers.
+
+## How it is made
+
+The lessons are planned, directed and reviewed by Rasmus Mott Frandsen, and built with Claude (Anthropic) as an AI assistant for the code and the text. Every calculation is checked by automated tests and by an independent cross-check with SciPy.
 
 ## Copyright
 
