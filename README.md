@@ -19,7 +19,7 @@ Nothing to install: the lessons run in any modern browser, on a computer or a ph
 **Codes and materials**
 
 - 6. Basis of design and loads — Limit states, partial factors, load combinations, wind and snow. *(planned)*
-- 7. Reinforced concrete — Bending, shear, cracking and deflection. *(planned)*
+- 7. [Reinforced concrete](https://rasmusmott.github.io/civil-engineering-learning-tools/topics/reinforced-concrete/index.html) — Bending, shear, cracking and deflection of concrete sections, designed to Eurocode 2 with the partial factors as inputs. *(in progress)*
 - 8. Steel — Section classes, resistance, lateral-torsional buckling. *(planned)*
 - 9. Timber — Strength classes, modification factors, members. *(planned)*
 - 10. Geotechnics basics — Effective stress, bearing capacity, earth pressure. *(planned)*
@@ -29,7 +29,7 @@ Nothing to install: the lessons run in any modern browser, on a computer or a ph
 
 - 12. Numerical methods for engineers — Root finding, linear algebra, ordinary differential equations. *(planned)*
 - 13. Matrix stiffness method — From truss to frame, by hand and by matrix. *(planned)*
-- 14. Finite element method — Bar, beam and plane elements, convergence, pitfalls. *(planned)*
+- 14. [Finite element method](https://rasmusmott.github.io/civil-engineering-learning-tools/topics/finite-element-method/index.html) — Bar, beam and plane elements, convergence, and how to check a model before trusting it. *(in progress)*
 - 15. Fluid mechanics and CFD basics — Pressure, flow, drag, and what a CFD solver does. *(planned)*
 - 16. [Structural dynamics](https://rasmusmott.github.io/civil-engineering-learning-tools/topics/structural-dynamics/index.html) — Vibration, resonance, time stepping, modes, wave loads, random seas and fatigue, told through an offshore wind turbine.
 
