@@ -12,6 +12,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/style.css">
 <script>try { var t = localStorage.getItem('od-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<!-- app:start -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#eef2f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e181d" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CE Learning">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });</script>
+<!-- app:end -->
 </head>
 <body>
 <main class="landing">
@@ -20,6 +31,51 @@
   <h1>Civil Engineering Learning Tools</h1>
   <p class="lede">Interactive lessons for the core subjects of a civil and structural engineering degree. Each one has a live model to play with, every formula worked through with your own numbers, and exercises that check each step.</p>
   <p class="muted small">Pick a topic and press Open. Nothing to install. Topics marked planned are on the way. A topic marked needs revision works, but it is not in its final version yet.</p>
+<!-- app-install:start -->
+<div id="app-install" hidden style="margin:16px 0 0">
+  <button type="button" class="btn-ghost" id="app-install-btn" aria-expanded="false" aria-controls="app-install-how">Install as an app</button>
+  <p class="muted small" style="margin:8px 0 0">Optional. Puts the lessons on your home screen, where they open like an app and work without a connection.</p>
+  <div class="muted small" id="app-install-how" hidden style="margin:10px 0 0"></div>
+</div>
+<p class="muted small" id="app-state" hidden style="margin:16px 0 0" aria-live="polite"></p>
+<script>(function () {
+var $ = function (id) { return document.getElementById(id); };
+var box = $('app-install'), btn = $('app-install-btn'), how = $('app-install-how'), state = $('app-state');
+if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || location.hostname === 'localhost')) return;
+var say = function (t) { state.textContent = t; state.hidden = false; };
+if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) {
+  say('Storing the lessons on this device.');
+  navigator.serviceWorker.ready.then(function () { say('All lessons are stored on this device. They work without a connection.'); });
+  return;
+}
+var prompt = null;
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; });
+addEventListener('appinstalled', function () { box.hidden = true; say('Installed. Open it from your home screen or your list of apps.'); });
+var ua = navigator.userAgent;
+var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var steps = ios ? ['On an iPhone or iPad', 'ol', [
+  'Tap the Share button, a square with an arrow pointing up. On newer iPhones it is under the \u00b7\u00b7\u00b7 button.',
+  'Choose <strong>Add to Home Screen</strong>. Scroll down the list if you do not see it. If it is not there, open this page in Safari first.',
+  'Tap <strong>Add</strong>.']]
+  : /Android/.test(ua) ? ['On an Android phone', 'ol', [
+    'Open the browser menu, the three dots at the top right.',
+    'Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.',
+    'Confirm with <strong>Install</strong>.']]
+  : ['On a computer', 'ul', [
+    'Chrome or Edge: click the install icon at the right end of the address bar, or open the browser menu and choose <strong>Install</strong>.',
+    'Safari on a Mac: open the File menu and choose <strong>Add to Dock</strong>.',
+    'Firefox on a computer cannot install a page as an app. Open this page on your phone instead.']];
+box.hidden = false;
+btn.addEventListener('click', function () {
+  if (prompt) { var p = prompt; prompt = null; p.prompt(); return; }
+  if (!how.firstChild) how.innerHTML = '<strong>' + steps[0] + '</strong><' + steps[1] + ' style="margin:4px 0 0;padding-left:22px">' +
+    steps[2].map(function (t) { return '<li>' + t + '</li>'; }).join('') +
+    '</' + steps[1] + '><p style="margin:6px 0 0">Then open the app once while you are online, so that the lessons can be stored on the device.</p>';
+  how.hidden = !how.hidden;
+  btn.setAttribute('aria-expanded', String(!how.hidden));
+});
+  })();</script>
+<!-- app-install:end -->
   <div id="topics"></div>
   <section class="group" id="progress-group"><h2>Your progress</h2><p class="muted small">Two figures per topic. Answered counts the questions you got right. Points say how well, at most 3 per question. Both stay in this browser. Resetting is the only way to earn points again.</p><div class="progress" id="progress"></div></section>
   <p class="muted small" style="margin-top:36px">These are learning tools. They are not verified for design and do not replace a standard, a validated code or an engineer’s judgement.</p>

@@ -5,6 +5,7 @@
 Interactive lessons for the core subjects of a civil and structural engineering degree, by Rasmus Mott Frandsen.
 Each lesson has a live model to play with, every formula worked through with your own numbers, and exercises that check each step.
 Nothing to install: the lessons run in any modern browser, on a computer or a phone.
+To keep them on a phone, press **Install as an app** on the start page. The lessons then open from the home screen and work without a connection.
 
 ## Topics
 
