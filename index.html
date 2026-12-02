@@ -41,9 +41,11 @@
 <script>(function () {
 var $ = function (id) { return document.getElementById(id); };
 var box = $('app-install'), btn = $('app-install-btn'), how = $('app-install-how'), state = $('app-state');
-if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || location.hostname === 'localhost')) return;
+if (location.protocol === 'file:') return;   // the offline copy has nothing to install
+var canStore = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost');
 var say = function (t) { state.textContent = t; state.hidden = false; };
 if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) {
+  if (!canStore) return;
   say('Storing the lessons on this device.');
   navigator.serviceWorker.ready.then(function () { say('All lessons are stored on this device. They work without a connection.'); });
   return;
@@ -53,10 +55,11 @@ addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); promp
 addEventListener('appinstalled', function () { box.hidden = true; say('Installed. Open it from your home screen or your list of apps.'); });
 var ua = navigator.userAgent;
 var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-var steps = ios ? ['On an iPhone or iPad', 'ol', [
+var notSafari = ios && /CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|Line\//.test(ua);
+var steps = ios ? ['On an iPhone or iPad', 'ol', (notSafari ? ['<strong>Open this page in Safari first.</strong> Other browsers and the browser inside other apps cannot store the lessons for offline use. Copy the address and paste it into Safari.'] : []).concat([
   'Tap the Share button, a square with an arrow pointing up. On newer iPhones it is under the \u00b7\u00b7\u00b7 button.',
   'Choose <strong>Add to Home Screen</strong>. Scroll down the list if you do not see it. If it is not there, open this page in Safari first.',
-  'Tap <strong>Add</strong>.']]
+  'Tap <strong>Add</strong>.'])]
   : /Android/.test(ua) ? ['On an Android phone', 'ol', [
     'Open the browser menu, the three dots at the top right.',
     'Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.',
